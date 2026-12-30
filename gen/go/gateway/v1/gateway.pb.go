@@ -31,7 +31,7 @@ const file_gateway_proto_rawDesc = "" +
 	"\n" +
 	"\rgateway.proto\x12\n" +
 	"gateway.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x11application.proto\x1a\vstage.proto\x1a\vstats.proto\x1a\n" +
-	"user.proto2\xb5\x12\n" +
+	"user.proto2\xb2\x14\n" +
 	"\aGateway\x12f\n" +
 	"\bRegister\x12\x1c.userService.RegisterRequest\x1a\x1d.userService.RegisterResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/v1/users:register\x12Z\n" +
 	"\x05Login\x12\x19.userService.LoginRequest\x1a\x1a.userService.LoginResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/users:login\x12a\n" +
@@ -49,7 +49,9 @@ const file_gateway_proto_rawDesc = "" +
 	"/v1/stages\x12t\n" +
 	"\vUpdateStage\x12 .stageService.UpdateStageRequest\x1a!.stageService.UpdateStageResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*2\x15/v1/stages/{stage_id}\x12q\n" +
 	"\vDeleteStage\x12 .stageService.DeleteStageRequest\x1a!.stageService.DeleteStageResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/v1/stages/{stage_id}\x12k\n" +
-	"\fGetStageById\x12!.stageService.GetStageByIdRequest\x1a\x19.stageService.StageEntity\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/stages/{stage_id}\x12\xab\x01\n" +
+	"\fGetStageById\x12!.stageService.GetStageByIdRequest\x1a\x19.stageService.StageEntity\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/stages/{stage_id}\x12v\n" +
+	"\vToFailStage\x12 .stageService.ToFailStageRequest\x1a!.stageService.ToFailStageResponse\"\"\x82\xd3\xe4\x93\x02\x1c\"\x1a/v1/stages/{stage_id}/fail\x12\x82\x01\n" +
+	"\x0eToSuccessStage\x12#.stageService.ToSuccessStageRequest\x1a$.stageService.ToSuccessStageResponse\"%\x82\xd3\xe4\x93\x02\x1f\"\x1d/v1/stages/{stage_id}/success\x12\xab\x01\n" +
 	"\x18GetStagesByApplicationId\x12-.stageService.GetStagesByApplicationIdRequest\x1a..stageService.GetStagesByApplicationIdResponse\"0\x82\xd3\xe4\x93\x02*\x12(/v1/applications/{application_id}/stages\x12i\n" +
 	"\tAnalytics\x12\x1e.statsService.AnalyticsRequest\x1a\x1f.statsService.AnalyticsResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/users/analytics\x12]\n" +
 	"\x06Funnel\x12\x1b.statsService.FunnelRequest\x1a\x1c.statsService.FunnelResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/users/funnelBAZ?github.com/Timurkazan99/vt-protobuf/gen/go/gateway/v1;gatewayv1b\x06proto3"
@@ -70,27 +72,31 @@ var file_gateway_proto_goTypes = []any{
 	(*v12.UpdateStageRequest)(nil),                 // 12: stageService.UpdateStageRequest
 	(*v12.DeleteStageRequest)(nil),                 // 13: stageService.DeleteStageRequest
 	(*v12.GetStageByIdRequest)(nil),                // 14: stageService.GetStageByIdRequest
-	(*v12.GetStagesByApplicationIdRequest)(nil),    // 15: stageService.GetStagesByApplicationIdRequest
-	(*v13.AnalyticsRequest)(nil),                   // 16: statsService.AnalyticsRequest
-	(*v13.FunnelRequest)(nil),                      // 17: statsService.FunnelRequest
-	(*v1.RegisterResponse)(nil),                    // 18: userService.RegisterResponse
-	(*v1.LoginResponse)(nil),                       // 19: userService.LoginResponse
-	(*v1.GetUserResponse)(nil),                     // 20: userService.GetUserResponse
-	(*v1.UpdateUserResponse)(nil),                  // 21: userService.UpdateUserResponse
-	(*v11.CreateApplicationResponse)(nil),          // 22: applicationService.CreateApplicationResponse
-	(*v11.UpdateApplicationResponse)(nil),          // 23: applicationService.UpdateApplicationResponse
-	(*v11.DeleteApplicationResponse)(nil),          // 24: applicationService.DeleteApplicationResponse
-	(*v11.GetApplicationResponse)(nil),             // 25: applicationService.GetApplicationResponse
-	(*v11.ApplicationType)(nil),                    // 26: applicationService.ApplicationType
-	(*v11.MoveApplicationToNextStageResponse)(nil), // 27: applicationService.MoveApplicationToNextStageResponse
-	(*v11.RejectApplicationResponse)(nil),          // 28: applicationService.RejectApplicationResponse
-	(*v12.CreateStageResponse)(nil),                // 29: stageService.CreateStageResponse
-	(*v12.UpdateStageResponse)(nil),                // 30: stageService.UpdateStageResponse
-	(*v12.DeleteStageResponse)(nil),                // 31: stageService.DeleteStageResponse
-	(*v12.StageEntity)(nil),                        // 32: stageService.StageEntity
-	(*v12.GetStagesByApplicationIdResponse)(nil),   // 33: stageService.GetStagesByApplicationIdResponse
-	(*v13.AnalyticsResponse)(nil),                  // 34: statsService.AnalyticsResponse
-	(*v13.FunnelResponse)(nil),                     // 35: statsService.FunnelResponse
+	(*v12.ToFailStageRequest)(nil),                 // 15: stageService.ToFailStageRequest
+	(*v12.ToSuccessStageRequest)(nil),              // 16: stageService.ToSuccessStageRequest
+	(*v12.GetStagesByApplicationIdRequest)(nil),    // 17: stageService.GetStagesByApplicationIdRequest
+	(*v13.AnalyticsRequest)(nil),                   // 18: statsService.AnalyticsRequest
+	(*v13.FunnelRequest)(nil),                      // 19: statsService.FunnelRequest
+	(*v1.RegisterResponse)(nil),                    // 20: userService.RegisterResponse
+	(*v1.LoginResponse)(nil),                       // 21: userService.LoginResponse
+	(*v1.GetUserResponse)(nil),                     // 22: userService.GetUserResponse
+	(*v1.UpdateUserResponse)(nil),                  // 23: userService.UpdateUserResponse
+	(*v11.CreateApplicationResponse)(nil),          // 24: applicationService.CreateApplicationResponse
+	(*v11.UpdateApplicationResponse)(nil),          // 25: applicationService.UpdateApplicationResponse
+	(*v11.DeleteApplicationResponse)(nil),          // 26: applicationService.DeleteApplicationResponse
+	(*v11.GetApplicationResponse)(nil),             // 27: applicationService.GetApplicationResponse
+	(*v11.ApplicationType)(nil),                    // 28: applicationService.ApplicationType
+	(*v11.MoveApplicationToNextStageResponse)(nil), // 29: applicationService.MoveApplicationToNextStageResponse
+	(*v11.RejectApplicationResponse)(nil),          // 30: applicationService.RejectApplicationResponse
+	(*v12.CreateStageResponse)(nil),                // 31: stageService.CreateStageResponse
+	(*v12.UpdateStageResponse)(nil),                // 32: stageService.UpdateStageResponse
+	(*v12.DeleteStageResponse)(nil),                // 33: stageService.DeleteStageResponse
+	(*v12.StageEntity)(nil),                        // 34: stageService.StageEntity
+	(*v12.ToFailStageResponse)(nil),                // 35: stageService.ToFailStageResponse
+	(*v12.ToSuccessStageResponse)(nil),             // 36: stageService.ToSuccessStageResponse
+	(*v12.GetStagesByApplicationIdResponse)(nil),   // 37: stageService.GetStagesByApplicationIdResponse
+	(*v13.AnalyticsResponse)(nil),                  // 38: statsService.AnalyticsResponse
+	(*v13.FunnelResponse)(nil),                     // 39: statsService.FunnelResponse
 }
 var file_gateway_proto_depIdxs = []int32{
 	0,  // 0: gateway.v1.Gateway.Register:input_type -> userService.RegisterRequest
@@ -108,29 +114,33 @@ var file_gateway_proto_depIdxs = []int32{
 	12, // 12: gateway.v1.Gateway.UpdateStage:input_type -> stageService.UpdateStageRequest
 	13, // 13: gateway.v1.Gateway.DeleteStage:input_type -> stageService.DeleteStageRequest
 	14, // 14: gateway.v1.Gateway.GetStageById:input_type -> stageService.GetStageByIdRequest
-	15, // 15: gateway.v1.Gateway.GetStagesByApplicationId:input_type -> stageService.GetStagesByApplicationIdRequest
-	16, // 16: gateway.v1.Gateway.Analytics:input_type -> statsService.AnalyticsRequest
-	17, // 17: gateway.v1.Gateway.Funnel:input_type -> statsService.FunnelRequest
-	18, // 18: gateway.v1.Gateway.Register:output_type -> userService.RegisterResponse
-	19, // 19: gateway.v1.Gateway.Login:output_type -> userService.LoginResponse
-	20, // 20: gateway.v1.Gateway.GetUser:output_type -> userService.GetUserResponse
-	21, // 21: gateway.v1.Gateway.UpdateUser:output_type -> userService.UpdateUserResponse
-	22, // 22: gateway.v1.Gateway.CreateApplication:output_type -> applicationService.CreateApplicationResponse
-	23, // 23: gateway.v1.Gateway.UpdateApplication:output_type -> applicationService.UpdateApplicationResponse
-	24, // 24: gateway.v1.Gateway.DeleteApplication:output_type -> applicationService.DeleteApplicationResponse
-	25, // 25: gateway.v1.Gateway.GetApplication:output_type -> applicationService.GetApplicationResponse
-	26, // 26: gateway.v1.Gateway.GetApplicationById:output_type -> applicationService.ApplicationType
-	27, // 27: gateway.v1.Gateway.MoveApplicationToNextStage:output_type -> applicationService.MoveApplicationToNextStageResponse
-	28, // 28: gateway.v1.Gateway.RejectApplication:output_type -> applicationService.RejectApplicationResponse
-	29, // 29: gateway.v1.Gateway.CreateStage:output_type -> stageService.CreateStageResponse
-	30, // 30: gateway.v1.Gateway.UpdateStage:output_type -> stageService.UpdateStageResponse
-	31, // 31: gateway.v1.Gateway.DeleteStage:output_type -> stageService.DeleteStageResponse
-	32, // 32: gateway.v1.Gateway.GetStageById:output_type -> stageService.StageEntity
-	33, // 33: gateway.v1.Gateway.GetStagesByApplicationId:output_type -> stageService.GetStagesByApplicationIdResponse
-	34, // 34: gateway.v1.Gateway.Analytics:output_type -> statsService.AnalyticsResponse
-	35, // 35: gateway.v1.Gateway.Funnel:output_type -> statsService.FunnelResponse
-	18, // [18:36] is the sub-list for method output_type
-	0,  // [0:18] is the sub-list for method input_type
+	15, // 15: gateway.v1.Gateway.ToFailStage:input_type -> stageService.ToFailStageRequest
+	16, // 16: gateway.v1.Gateway.ToSuccessStage:input_type -> stageService.ToSuccessStageRequest
+	17, // 17: gateway.v1.Gateway.GetStagesByApplicationId:input_type -> stageService.GetStagesByApplicationIdRequest
+	18, // 18: gateway.v1.Gateway.Analytics:input_type -> statsService.AnalyticsRequest
+	19, // 19: gateway.v1.Gateway.Funnel:input_type -> statsService.FunnelRequest
+	20, // 20: gateway.v1.Gateway.Register:output_type -> userService.RegisterResponse
+	21, // 21: gateway.v1.Gateway.Login:output_type -> userService.LoginResponse
+	22, // 22: gateway.v1.Gateway.GetUser:output_type -> userService.GetUserResponse
+	23, // 23: gateway.v1.Gateway.UpdateUser:output_type -> userService.UpdateUserResponse
+	24, // 24: gateway.v1.Gateway.CreateApplication:output_type -> applicationService.CreateApplicationResponse
+	25, // 25: gateway.v1.Gateway.UpdateApplication:output_type -> applicationService.UpdateApplicationResponse
+	26, // 26: gateway.v1.Gateway.DeleteApplication:output_type -> applicationService.DeleteApplicationResponse
+	27, // 27: gateway.v1.Gateway.GetApplication:output_type -> applicationService.GetApplicationResponse
+	28, // 28: gateway.v1.Gateway.GetApplicationById:output_type -> applicationService.ApplicationType
+	29, // 29: gateway.v1.Gateway.MoveApplicationToNextStage:output_type -> applicationService.MoveApplicationToNextStageResponse
+	30, // 30: gateway.v1.Gateway.RejectApplication:output_type -> applicationService.RejectApplicationResponse
+	31, // 31: gateway.v1.Gateway.CreateStage:output_type -> stageService.CreateStageResponse
+	32, // 32: gateway.v1.Gateway.UpdateStage:output_type -> stageService.UpdateStageResponse
+	33, // 33: gateway.v1.Gateway.DeleteStage:output_type -> stageService.DeleteStageResponse
+	34, // 34: gateway.v1.Gateway.GetStageById:output_type -> stageService.StageEntity
+	35, // 35: gateway.v1.Gateway.ToFailStage:output_type -> stageService.ToFailStageResponse
+	36, // 36: gateway.v1.Gateway.ToSuccessStage:output_type -> stageService.ToSuccessStageResponse
+	37, // 37: gateway.v1.Gateway.GetStagesByApplicationId:output_type -> stageService.GetStagesByApplicationIdResponse
+	38, // 38: gateway.v1.Gateway.Analytics:output_type -> statsService.AnalyticsResponse
+	39, // 39: gateway.v1.Gateway.Funnel:output_type -> statsService.FunnelResponse
+	20, // [20:40] is the sub-list for method output_type
+	0,  // [0:20] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -58,6 +58,15 @@ service Gateway {
   rpc GetStageById(stageService.GetStageByIdRequest) returns (stageService.StageEntity) {
     option (google.api.http) = { get: "/v1/stages/{stage_id}" };
   }
+
+  rpc ToFailStage(stageService.ToFailStageRequest) returns (stageService.ToFailStageResponse) {
+    option (google.api.http) = { post: "/v1/stages/{stage_id}/fail" };
+  }
+
+  rpc ToSuccessStage(stageService.ToSuccessStageRequest) returns (stageService.ToSuccessStageResponse) {
+    option (google.api.http) = { post: "/v1/stages/{stage_id}/success" };
+  }
+
   rpc GetStagesByApplicationId(stageService.GetStagesByApplicationIdRequest) returns (stageService.GetStagesByApplicationIdResponse) {
     option (google.api.http) = { get: "/v1/applications/{application_id}/stages" };
   }

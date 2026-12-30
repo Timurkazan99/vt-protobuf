@@ -38,6 +38,8 @@ const (
 	Gateway_UpdateStage_FullMethodName                = "/gateway.v1.Gateway/UpdateStage"
 	Gateway_DeleteStage_FullMethodName                = "/gateway.v1.Gateway/DeleteStage"
 	Gateway_GetStageById_FullMethodName               = "/gateway.v1.Gateway/GetStageById"
+	Gateway_ToFailStage_FullMethodName                = "/gateway.v1.Gateway/ToFailStage"
+	Gateway_ToSuccessStage_FullMethodName             = "/gateway.v1.Gateway/ToSuccessStage"
 	Gateway_GetStagesByApplicationId_FullMethodName   = "/gateway.v1.Gateway/GetStagesByApplicationId"
 	Gateway_Analytics_FullMethodName                  = "/gateway.v1.Gateway/Analytics"
 	Gateway_Funnel_FullMethodName                     = "/gateway.v1.Gateway/Funnel"
@@ -65,6 +67,8 @@ type GatewayClient interface {
 	UpdateStage(ctx context.Context, in *v12.UpdateStageRequest, opts ...grpc.CallOption) (*v12.UpdateStageResponse, error)
 	DeleteStage(ctx context.Context, in *v12.DeleteStageRequest, opts ...grpc.CallOption) (*v12.DeleteStageResponse, error)
 	GetStageById(ctx context.Context, in *v12.GetStageByIdRequest, opts ...grpc.CallOption) (*v12.StageEntity, error)
+	ToFailStage(ctx context.Context, in *v12.ToFailStageRequest, opts ...grpc.CallOption) (*v12.ToFailStageResponse, error)
+	ToSuccessStage(ctx context.Context, in *v12.ToSuccessStageRequest, opts ...grpc.CallOption) (*v12.ToSuccessStageResponse, error)
 	GetStagesByApplicationId(ctx context.Context, in *v12.GetStagesByApplicationIdRequest, opts ...grpc.CallOption) (*v12.GetStagesByApplicationIdResponse, error)
 	Analytics(ctx context.Context, in *v13.AnalyticsRequest, opts ...grpc.CallOption) (*v13.AnalyticsResponse, error)
 	Funnel(ctx context.Context, in *v13.FunnelRequest, opts ...grpc.CallOption) (*v13.FunnelResponse, error)
@@ -228,6 +232,26 @@ func (c *gatewayClient) GetStageById(ctx context.Context, in *v12.GetStageByIdRe
 	return out, nil
 }
 
+func (c *gatewayClient) ToFailStage(ctx context.Context, in *v12.ToFailStageRequest, opts ...grpc.CallOption) (*v12.ToFailStageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v12.ToFailStageResponse)
+	err := c.cc.Invoke(ctx, Gateway_ToFailStage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayClient) ToSuccessStage(ctx context.Context, in *v12.ToSuccessStageRequest, opts ...grpc.CallOption) (*v12.ToSuccessStageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v12.ToSuccessStageResponse)
+	err := c.cc.Invoke(ctx, Gateway_ToSuccessStage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *gatewayClient) GetStagesByApplicationId(ctx context.Context, in *v12.GetStagesByApplicationIdRequest, opts ...grpc.CallOption) (*v12.GetStagesByApplicationIdResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v12.GetStagesByApplicationIdResponse)
@@ -280,6 +304,8 @@ type GatewayServer interface {
 	UpdateStage(context.Context, *v12.UpdateStageRequest) (*v12.UpdateStageResponse, error)
 	DeleteStage(context.Context, *v12.DeleteStageRequest) (*v12.DeleteStageResponse, error)
 	GetStageById(context.Context, *v12.GetStageByIdRequest) (*v12.StageEntity, error)
+	ToFailStage(context.Context, *v12.ToFailStageRequest) (*v12.ToFailStageResponse, error)
+	ToSuccessStage(context.Context, *v12.ToSuccessStageRequest) (*v12.ToSuccessStageResponse, error)
 	GetStagesByApplicationId(context.Context, *v12.GetStagesByApplicationIdRequest) (*v12.GetStagesByApplicationIdResponse, error)
 	Analytics(context.Context, *v13.AnalyticsRequest) (*v13.AnalyticsResponse, error)
 	Funnel(context.Context, *v13.FunnelRequest) (*v13.FunnelResponse, error)
@@ -337,6 +363,12 @@ func (UnimplementedGatewayServer) DeleteStage(context.Context, *v12.DeleteStageR
 }
 func (UnimplementedGatewayServer) GetStageById(context.Context, *v12.GetStageByIdRequest) (*v12.StageEntity, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetStageById not implemented")
+}
+func (UnimplementedGatewayServer) ToFailStage(context.Context, *v12.ToFailStageRequest) (*v12.ToFailStageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ToFailStage not implemented")
+}
+func (UnimplementedGatewayServer) ToSuccessStage(context.Context, *v12.ToSuccessStageRequest) (*v12.ToSuccessStageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ToSuccessStage not implemented")
 }
 func (UnimplementedGatewayServer) GetStagesByApplicationId(context.Context, *v12.GetStagesByApplicationIdRequest) (*v12.GetStagesByApplicationIdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetStagesByApplicationId not implemented")
@@ -638,6 +670,42 @@ func _Gateway_GetStageById_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Gateway_ToFailStage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v12.ToFailStageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServer).ToFailStage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Gateway_ToFailStage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServer).ToFailStage(ctx, req.(*v12.ToFailStageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gateway_ToSuccessStage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v12.ToSuccessStageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServer).ToSuccessStage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Gateway_ToSuccessStage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServer).ToSuccessStage(ctx, req.(*v12.ToSuccessStageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Gateway_GetStagesByApplicationId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v12.GetStagesByApplicationIdRequest)
 	if err := dec(in); err != nil {
@@ -758,6 +826,14 @@ var Gateway_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetStageById",
 			Handler:    _Gateway_GetStageById_Handler,
+		},
+		{
+			MethodName: "ToFailStage",
+			Handler:    _Gateway_ToFailStage_Handler,
+		},
+		{
+			MethodName: "ToSuccessStage",
+			Handler:    _Gateway_ToSuccessStage_Handler,
 		},
 		{
 			MethodName: "GetStagesByApplicationId",
