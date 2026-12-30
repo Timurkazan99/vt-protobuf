@@ -24,6 +24,8 @@ const (
 	Stage_DeleteStage_FullMethodName              = "/stageService.Stage/DeleteStage"
 	Stage_GetStageById_FullMethodName             = "/stageService.Stage/GetStageById"
 	Stage_GetStagesByApplicationId_FullMethodName = "/stageService.Stage/GetStagesByApplicationId"
+	Stage_ToFailStage_FullMethodName              = "/stageService.Stage/ToFailStage"
+	Stage_ToSuccessStage_FullMethodName           = "/stageService.Stage/ToSuccessStage"
 )
 
 // StageClient is the client API for Stage service.
@@ -35,6 +37,8 @@ type StageClient interface {
 	DeleteStage(ctx context.Context, in *DeleteStageRequest, opts ...grpc.CallOption) (*DeleteStageResponse, error)
 	GetStageById(ctx context.Context, in *GetStageByIdRequest, opts ...grpc.CallOption) (*StageEntity, error)
 	GetStagesByApplicationId(ctx context.Context, in *GetStagesByApplicationIdRequest, opts ...grpc.CallOption) (*GetStagesByApplicationIdResponse, error)
+	ToFailStage(ctx context.Context, in *ToFailStageRequest, opts ...grpc.CallOption) (*ToFailStageResponse, error)
+	ToSuccessStage(ctx context.Context, in *ToSuccessStageRequest, opts ...grpc.CallOption) (*ToSuccessStageResponse, error)
 }
 
 type stageClient struct {
@@ -95,6 +99,26 @@ func (c *stageClient) GetStagesByApplicationId(ctx context.Context, in *GetStage
 	return out, nil
 }
 
+func (c *stageClient) ToFailStage(ctx context.Context, in *ToFailStageRequest, opts ...grpc.CallOption) (*ToFailStageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ToFailStageResponse)
+	err := c.cc.Invoke(ctx, Stage_ToFailStage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *stageClient) ToSuccessStage(ctx context.Context, in *ToSuccessStageRequest, opts ...grpc.CallOption) (*ToSuccessStageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ToSuccessStageResponse)
+	err := c.cc.Invoke(ctx, Stage_ToSuccessStage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StageServer is the server API for Stage service.
 // All implementations must embed UnimplementedStageServer
 // for forward compatibility.
@@ -104,6 +128,8 @@ type StageServer interface {
 	DeleteStage(context.Context, *DeleteStageRequest) (*DeleteStageResponse, error)
 	GetStageById(context.Context, *GetStageByIdRequest) (*StageEntity, error)
 	GetStagesByApplicationId(context.Context, *GetStagesByApplicationIdRequest) (*GetStagesByApplicationIdResponse, error)
+	ToFailStage(context.Context, *ToFailStageRequest) (*ToFailStageResponse, error)
+	ToSuccessStage(context.Context, *ToSuccessStageRequest) (*ToSuccessStageResponse, error)
 	mustEmbedUnimplementedStageServer()
 }
 
@@ -128,6 +154,12 @@ func (UnimplementedStageServer) GetStageById(context.Context, *GetStageByIdReque
 }
 func (UnimplementedStageServer) GetStagesByApplicationId(context.Context, *GetStagesByApplicationIdRequest) (*GetStagesByApplicationIdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetStagesByApplicationId not implemented")
+}
+func (UnimplementedStageServer) ToFailStage(context.Context, *ToFailStageRequest) (*ToFailStageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ToFailStage not implemented")
+}
+func (UnimplementedStageServer) ToSuccessStage(context.Context, *ToSuccessStageRequest) (*ToSuccessStageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ToSuccessStage not implemented")
 }
 func (UnimplementedStageServer) mustEmbedUnimplementedStageServer() {}
 func (UnimplementedStageServer) testEmbeddedByValue()               {}
@@ -240,6 +272,42 @@ func _Stage_GetStagesByApplicationId_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Stage_ToFailStage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ToFailStageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StageServer).ToFailStage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Stage_ToFailStage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StageServer).ToFailStage(ctx, req.(*ToFailStageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Stage_ToSuccessStage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ToSuccessStageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StageServer).ToSuccessStage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Stage_ToSuccessStage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StageServer).ToSuccessStage(ctx, req.(*ToSuccessStageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Stage_ServiceDesc is the grpc.ServiceDesc for Stage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -266,6 +334,14 @@ var Stage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetStagesByApplicationId",
 			Handler:    _Stage_GetStagesByApplicationId_Handler,
+		},
+		{
+			MethodName: "ToFailStage",
+			Handler:    _Stage_ToFailStage_Handler,
+		},
+		{
+			MethodName: "ToSuccessStage",
+			Handler:    _Stage_ToSuccessStage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

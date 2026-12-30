@@ -172,14 +172,14 @@ func (x *ApplicationType) GetStatus() Status {
 }
 
 type CreateApplicationRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Company         string                 `protobuf:"bytes,1,opt,name=company,proto3" json:"company,omitempty"`
-	Position        string                 `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
-	ApplicationLink string                 `protobuf:"bytes,3,opt,name=Application_link,json=ApplicationLink,proto3" json:"Application_link,omitempty"`
-	MinSalary       int64                  `protobuf:"varint,4,opt,name=min_salary,json=minSalary,proto3" json:"min_salary,omitempty"`
-	MaxSalary       int64                  `protobuf:"varint,5,opt,name=max_salary,json=maxSalary,proto3" json:"max_salary,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Company       string                 `protobuf:"bytes,1,opt,name=company,proto3" json:"company,omitempty"`
+	Position      string                 `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
+	VacancyLink   string                 `protobuf:"bytes,3,opt,name=vacancy_link,json=vacancyLink,proto3" json:"vacancy_link,omitempty"`
+	MinSalary     int64                  `protobuf:"varint,4,opt,name=min_salary,json=minSalary,proto3" json:"min_salary,omitempty"`
+	MaxSalary     int64                  `protobuf:"varint,5,opt,name=max_salary,json=maxSalary,proto3" json:"max_salary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateApplicationRequest) Reset() {
@@ -226,9 +226,9 @@ func (x *CreateApplicationRequest) GetPosition() string {
 	return ""
 }
 
-func (x *CreateApplicationRequest) GetApplicationLink() string {
+func (x *CreateApplicationRequest) GetVacancyLink() string {
 	if x != nil {
-		return x.ApplicationLink
+		return x.VacancyLink
 	}
 	return ""
 }
@@ -601,7 +601,6 @@ func (x *DeleteApplicationRequest) GetApplicationId() int64 {
 
 type DeleteApplicationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -634,13 +633,6 @@ func (x *DeleteApplicationResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteApplicationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteApplicationResponse) Descriptor() ([]byte, []int) {
 	return file_application_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *DeleteApplicationResponse) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
 }
 
 type GetApplicationRequest struct {
@@ -901,11 +893,11 @@ const file_application_proto_rawDesc = "" +
 	"min_salary\x18\x05 \x01(\x03R\tminSalary\x12\x1d\n" +
 	"\n" +
 	"max_salary\x18\x06 \x01(\x03R\tmaxSalary\x122\n" +
-	"\x06status\x18\a \x01(\x0e2\x1a.applicationService.StatusR\x06status\"\xb9\x01\n" +
+	"\x06status\x18\a \x01(\x0e2\x1a.applicationService.StatusR\x06status\"\xb1\x01\n" +
 	"\x18CreateApplicationRequest\x12\x18\n" +
 	"\acompany\x18\x01 \x01(\tR\acompany\x12\x1a\n" +
-	"\bposition\x18\x02 \x01(\tR\bposition\x12)\n" +
-	"\x10Application_link\x18\x03 \x01(\tR\x0fApplicationLink\x12\x1d\n" +
+	"\bposition\x18\x02 \x01(\tR\bposition\x12!\n" +
+	"\fvacancy_link\x18\x03 \x01(\tR\vvacancyLink\x12\x1d\n" +
 	"\n" +
 	"min_salary\x18\x04 \x01(\x03R\tminSalary\x12\x1d\n" +
 	"\n" +
@@ -950,9 +942,8 @@ const file_application_proto_rawDesc = "" +
 	"\v_min_salaryB\r\n" +
 	"\v_max_salary\"A\n" +
 	"\x18DeleteApplicationRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"3\n" +
-	"\x19DeleteApplicationResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\"\x89\x01\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\x1b\n" +
+	"\x19DeleteApplicationResponse\"\x89\x01\n" +
 	"\x15GetApplicationRequest\x12\x16\n" +
 	"\x06offset\x18\x01 \x01(\x03R\x06offset\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x03R\x05limit\x127\n" +

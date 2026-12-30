@@ -36,8 +36,8 @@ message GetUserRequest {
 message GetUserResponse {
   int64 user_id = 1;
   string email = 2;
-  string user_name = 4;
-  string tg_name = 5;
+  string user_name = 3;
+  string tg_name = 4;
 }
 
 message UpdateUserRequest {

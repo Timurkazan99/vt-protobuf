@@ -269,8 +269,8 @@ type GetUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	UserName      string                 `protobuf:"bytes,4,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
-	TgName        string                 `protobuf:"bytes,5,opt,name=tg_name,json=tgName,proto3" json:"tg_name,omitempty"`
+	UserName      string                 `protobuf:"bytes,3,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	TgName        string                 `protobuf:"bytes,4,opt,name=tg_name,json=tgName,proto3" json:"tg_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -411,7 +411,6 @@ func (x *UpdateUserRequest) GetTgName() string {
 
 type UpdateUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -446,13 +445,6 @@ func (*UpdateUserResponse) Descriptor() ([]byte, []int) {
 	return file_user_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *UpdateUserResponse) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
 var File_user_proto protoreflect.FileDescriptor
 
 const file_user_proto_rawDesc = "" +
@@ -475,8 +467,8 @@ const file_user_proto_rawDesc = "" +
 	"\x0fGetUserResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
-	"\tuser_name\x18\x04 \x01(\tR\buserName\x12\x17\n" +
-	"\atg_name\x18\x05 \x01(\tR\x06tgName\"\xd9\x01\n" +
+	"\tuser_name\x18\x03 \x01(\tR\buserName\x12\x17\n" +
+	"\atg_name\x18\x04 \x01(\tR\x06tgName\"\xd9\x01\n" +
 	"\x11UpdateUserRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x19\n" +
 	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x88\x01\x01\x12\x1f\n" +
@@ -488,9 +480,8 @@ const file_user_proto_rawDesc = "" +
 	"\n" +
 	"_user_nameB\n" +
 	"\n" +
-	"\b_tg_name\",\n" +
-	"\x12UpdateUserResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xa4\x02\n" +
+	"\b_tg_name\"\x14\n" +
+	"\x12UpdateUserResponse2\xa4\x02\n" +
 	"\x04User\x12G\n" +
 	"\bRegister\x12\x1c.userService.RegisterRequest\x1a\x1d.userService.RegisterResponse\x12>\n" +
 	"\x05Login\x12\x19.userService.LoginRequest\x1a\x1a.userService.LoginResponse\x12D\n" +
