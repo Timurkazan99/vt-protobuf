@@ -24,19 +24,22 @@ const (
 type Status int32
 
 const (
-	Status_failed  Status = 0
-	Status_success Status = 1
+	Status_pending Status = 0
+	Status_failed  Status = 1
+	Status_success Status = 2
 )
 
 // Enum value maps for Status.
 var (
 	Status_name = map[int32]string{
-		0: "failed",
-		1: "success",
+		0: "pending",
+		1: "failed",
+		2: "success",
 	}
 	Status_value = map[string]int32{
-		"failed":  0,
-		"success": 1,
+		"pending": 0,
+		"failed":  1,
+		"success": 2,
 	}
 )
 
@@ -210,7 +213,7 @@ func (x *StageEntity) GetStatus() Status {
 	if x != nil {
 		return x.Status
 	}
-	return Status_failed
+	return Status_pending
 }
 
 func (x *StageEntity) GetOrder() int64 {
@@ -373,7 +376,7 @@ func (x *CreateStageRequest) GetType() Types {
 
 type CreateStageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
+	StageId       int64                  `protobuf:"varint,1,opt,name=stage_id,json=stageId,proto3" json:"stage_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -408,11 +411,11 @@ func (*CreateStageResponse) Descriptor() ([]byte, []int) {
 	return file_stage_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *CreateStageResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
+func (x *CreateStageResponse) GetStageId() int64 {
+	if x != nil {
+		return x.StageId
 	}
-	return ""
+	return 0
 }
 
 type UpdateStageRequest struct {
@@ -516,7 +519,6 @@ type UpdateStageResponse struct {
 	Date                  *string                `protobuf:"bytes,5,opt,name=date,proto3,oneof" json:"date,omitempty"`
 	Order                 *int64                 `protobuf:"varint,6,opt,name=order,proto3,oneof" json:"order,omitempty"`
 	Type                  *Types                 `protobuf:"varint,7,opt,name=type,proto3,enum=stageService.Types,oneof" json:"type,omitempty"`
-	Error                 *string                `protobuf:"bytes,8,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -600,13 +602,6 @@ func (x *UpdateStageResponse) GetType() Types {
 	return Types_screening
 }
 
-func (x *UpdateStageResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
 type DeleteStageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StageId       int64                  `protobuf:"varint,1,opt,name=stage_id,json=stageId,proto3" json:"stage_id,omitempty"`
@@ -653,7 +648,6 @@ func (x *DeleteStageRequest) GetStageId() int64 {
 
 type DeleteStageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -688,57 +682,6 @@ func (*DeleteStageResponse) Descriptor() ([]byte, []int) {
 	return file_stage_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *DeleteStageResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
-type GetStageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetStageRequest) Reset() {
-	*x = GetStageRequest{}
-	mi := &file_stage_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetStageRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetStageRequest) ProtoMessage() {}
-
-func (x *GetStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stage_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetStageRequest.ProtoReflect.Descriptor instead.
-func (*GetStageRequest) Descriptor() ([]byte, []int) {
-	return file_stage_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *GetStageRequest) GetApplicationId() int64 {
-	if x != nil {
-		return x.ApplicationId
-	}
-	return 0
-}
-
 type GetStageByIdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StageId       int64                  `protobuf:"varint,1,opt,name=stage_id,json=stageId,proto3" json:"stage_id,omitempty"`
@@ -748,7 +691,7 @@ type GetStageByIdRequest struct {
 
 func (x *GetStageByIdRequest) Reset() {
 	*x = GetStageByIdRequest{}
-	mi := &file_stage_proto_msgTypes[9]
+	mi := &file_stage_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -760,7 +703,7 @@ func (x *GetStageByIdRequest) String() string {
 func (*GetStageByIdRequest) ProtoMessage() {}
 
 func (x *GetStageByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stage_proto_msgTypes[9]
+	mi := &file_stage_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -773,7 +716,7 @@ func (x *GetStageByIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStageByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetStageByIdRequest) Descriptor() ([]byte, []int) {
-	return file_stage_proto_rawDescGZIP(), []int{9}
+	return file_stage_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetStageByIdRequest) GetStageId() int64 {
@@ -792,7 +735,7 @@ type GetStagesByApplicationIdRequest struct {
 
 func (x *GetStagesByApplicationIdRequest) Reset() {
 	*x = GetStagesByApplicationIdRequest{}
-	mi := &file_stage_proto_msgTypes[10]
+	mi := &file_stage_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -804,7 +747,7 @@ func (x *GetStagesByApplicationIdRequest) String() string {
 func (*GetStagesByApplicationIdRequest) ProtoMessage() {}
 
 func (x *GetStagesByApplicationIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_stage_proto_msgTypes[10]
+	mi := &file_stage_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -817,7 +760,7 @@ func (x *GetStagesByApplicationIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStagesByApplicationIdRequest.ProtoReflect.Descriptor instead.
 func (*GetStagesByApplicationIdRequest) Descriptor() ([]byte, []int) {
-	return file_stage_proto_rawDescGZIP(), []int{10}
+	return file_stage_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetStagesByApplicationIdRequest) GetApplicationId() int64 {
@@ -829,14 +772,14 @@ func (x *GetStagesByApplicationIdRequest) GetApplicationId() int64 {
 
 type GetStagesByApplicationIdResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Stages        []*StageEntity         `protobuf:"bytes,1,rep,name=stages,proto3" json:"stages,omitempty"`
+	Stages        []*StageEntityForList  `protobuf:"bytes,1,rep,name=stages,proto3" json:"stages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetStagesByApplicationIdResponse) Reset() {
 	*x = GetStagesByApplicationIdResponse{}
-	mi := &file_stage_proto_msgTypes[11]
+	mi := &file_stage_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +791,7 @@ func (x *GetStagesByApplicationIdResponse) String() string {
 func (*GetStagesByApplicationIdResponse) ProtoMessage() {}
 
 func (x *GetStagesByApplicationIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_stage_proto_msgTypes[11]
+	mi := &file_stage_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -861,10 +804,10 @@ func (x *GetStagesByApplicationIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStagesByApplicationIdResponse.ProtoReflect.Descriptor instead.
 func (*GetStagesByApplicationIdResponse) Descriptor() ([]byte, []int) {
-	return file_stage_proto_rawDescGZIP(), []int{11}
+	return file_stage_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *GetStagesByApplicationIdResponse) GetStages() []*StageEntity {
+func (x *GetStagesByApplicationIdResponse) GetStages() []*StageEntityForList {
 	if x != nil {
 		return x.Stages
 	}
@@ -896,10 +839,9 @@ const file_stage_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04date\x18\x04 \x01(\tR\x04date\x12\x14\n" +
 	"\x05order\x18\x05 \x01(\x03R\x05order\x12'\n" +
-	"\x04type\x18\x06 \x01(\x0e2\x13.stageService.TypesR\x04type\":\n" +
+	"\x04type\x18\x06 \x01(\x0e2\x13.stageService.TypesR\x04type\"0\n" +
 	"\x13CreateStageResponse\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xe9\x02\n" +
+	"\bstage_id\x18\x01 \x01(\x03R\astageId\"\xe9\x02\n" +
 	"\x12UpdateStageRequest\x12\x19\n" +
 	"\bstage_id\x18\x01 \x01(\x03R\astageId\x12*\n" +
 	"\x0eapplication_id\x18\x02 \x01(\x03H\x00R\rapplicationId\x88\x01\x01\x12<\n" +
@@ -913,7 +855,7 @@ const file_stage_proto_rawDesc = "" +
 	"\x05_nameB\a\n" +
 	"\x05_dateB\b\n" +
 	"\x06_orderB\a\n" +
-	"\x05_type\"\x8f\x03\n" +
+	"\x05_type\"\xea\x02\n" +
 	"\x13UpdateStageResponse\x12\x19\n" +
 	"\bstage_id\x18\x01 \x01(\x03R\astageId\x12*\n" +
 	"\x0eapplication_id\x18\x02 \x01(\x03H\x00R\rapplicationId\x88\x01\x01\x12<\n" +
@@ -921,32 +863,27 @@ const file_stage_proto_rawDesc = "" +
 	"\x04name\x18\x04 \x01(\tH\x02R\x04name\x88\x01\x01\x12\x17\n" +
 	"\x04date\x18\x05 \x01(\tH\x03R\x04date\x88\x01\x01\x12\x19\n" +
 	"\x05order\x18\x06 \x01(\x03H\x04R\x05order\x88\x01\x01\x12,\n" +
-	"\x04type\x18\a \x01(\x0e2\x13.stageService.TypesH\x05R\x04type\x88\x01\x01\x12\x19\n" +
-	"\x05error\x18\b \x01(\tH\x06R\x05error\x88\x01\x01B\x11\n" +
+	"\x04type\x18\a \x01(\x0e2\x13.stageService.TypesH\x05R\x04type\x88\x01\x01B\x11\n" +
 	"\x0f_application_idB\x1b\n" +
 	"\x19_is_need_move_applicationB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_dateB\b\n" +
 	"\x06_orderB\a\n" +
-	"\x05_typeB\b\n" +
-	"\x06_error\"/\n" +
+	"\x05_type\"/\n" +
 	"\x12DeleteStageRequest\x12\x19\n" +
-	"\bstage_id\x18\x01 \x01(\x03R\astageId\":\n" +
-	"\x13DeleteStageResponse\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"8\n" +
-	"\x0fGetStageRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"0\n" +
+	"\bstage_id\x18\x01 \x01(\x03R\astageId\"\x15\n" +
+	"\x13DeleteStageResponse\"0\n" +
 	"\x13GetStageByIdRequest\x12\x19\n" +
 	"\bstage_id\x18\x01 \x01(\x03R\astageId\"H\n" +
 	"\x1fGetStagesByApplicationIdRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"U\n" +
-	" GetStagesByApplicationIdResponse\x121\n" +
-	"\x06stages\x18\x01 \x03(\v2\x19.stageService.StageEntityR\x06stages*!\n" +
-	"\x06Status\x12\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\\\n" +
+	" GetStagesByApplicationIdResponse\x128\n" +
+	"\x06stages\x18\x01 \x03(\v2 .stageService.StageEntityForListR\x06stages*.\n" +
+	"\x06Status\x12\v\n" +
+	"\apending\x10\x00\x12\n" +
 	"\n" +
-	"\x06failed\x10\x00\x12\v\n" +
-	"\asuccess\x10\x01*;\n" +
+	"\x06failed\x10\x01\x12\v\n" +
+	"\asuccess\x10\x02*;\n" +
 	"\x05Types\x12\r\n" +
 	"\tscreening\x10\x00\x12\r\n" +
 	"\ttechnical\x10\x01\x12\t\n" +
@@ -972,7 +909,7 @@ func file_stage_proto_rawDescGZIP() []byte {
 }
 
 var file_stage_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_stage_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_stage_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_stage_proto_goTypes = []any{
 	(Status)(0),                              // 0: stageService.Status
 	(Types)(0),                               // 1: stageService.Types
@@ -984,10 +921,9 @@ var file_stage_proto_goTypes = []any{
 	(*UpdateStageResponse)(nil),              // 7: stageService.UpdateStageResponse
 	(*DeleteStageRequest)(nil),               // 8: stageService.DeleteStageRequest
 	(*DeleteStageResponse)(nil),              // 9: stageService.DeleteStageResponse
-	(*GetStageRequest)(nil),                  // 10: stageService.GetStageRequest
-	(*GetStageByIdRequest)(nil),              // 11: stageService.GetStageByIdRequest
-	(*GetStagesByApplicationIdRequest)(nil),  // 12: stageService.GetStagesByApplicationIdRequest
-	(*GetStagesByApplicationIdResponse)(nil), // 13: stageService.GetStagesByApplicationIdResponse
+	(*GetStageByIdRequest)(nil),              // 10: stageService.GetStageByIdRequest
+	(*GetStagesByApplicationIdRequest)(nil),  // 11: stageService.GetStagesByApplicationIdRequest
+	(*GetStagesByApplicationIdResponse)(nil), // 12: stageService.GetStagesByApplicationIdResponse
 }
 var file_stage_proto_depIdxs = []int32{
 	0,  // 0: stageService.StageEntity.status:type_name -> stageService.Status
@@ -995,17 +931,17 @@ var file_stage_proto_depIdxs = []int32{
 	1,  // 2: stageService.CreateStageRequest.type:type_name -> stageService.Types
 	1,  // 3: stageService.UpdateStageRequest.type:type_name -> stageService.Types
 	1,  // 4: stageService.UpdateStageResponse.type:type_name -> stageService.Types
-	2,  // 5: stageService.GetStagesByApplicationIdResponse.stages:type_name -> stageService.StageEntity
+	3,  // 5: stageService.GetStagesByApplicationIdResponse.stages:type_name -> stageService.StageEntityForList
 	4,  // 6: stageService.Stage.CreateStage:input_type -> stageService.CreateStageRequest
 	6,  // 7: stageService.Stage.UpdateStage:input_type -> stageService.UpdateStageRequest
 	8,  // 8: stageService.Stage.DeleteStage:input_type -> stageService.DeleteStageRequest
-	11, // 9: stageService.Stage.GetStageById:input_type -> stageService.GetStageByIdRequest
-	12, // 10: stageService.Stage.GetStagesByApplicationId:input_type -> stageService.GetStagesByApplicationIdRequest
+	10, // 9: stageService.Stage.GetStageById:input_type -> stageService.GetStageByIdRequest
+	11, // 10: stageService.Stage.GetStagesByApplicationId:input_type -> stageService.GetStagesByApplicationIdRequest
 	5,  // 11: stageService.Stage.CreateStage:output_type -> stageService.CreateStageResponse
 	7,  // 12: stageService.Stage.UpdateStage:output_type -> stageService.UpdateStageResponse
 	9,  // 13: stageService.Stage.DeleteStage:output_type -> stageService.DeleteStageResponse
 	2,  // 14: stageService.Stage.GetStageById:output_type -> stageService.StageEntity
-	13, // 15: stageService.Stage.GetStagesByApplicationId:output_type -> stageService.GetStagesByApplicationIdResponse
+	12, // 15: stageService.Stage.GetStagesByApplicationId:output_type -> stageService.GetStagesByApplicationIdResponse
 	11, // [11:16] is the sub-list for method output_type
 	6,  // [6:11] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name
@@ -1018,17 +954,15 @@ func file_stage_proto_init() {
 	if File_stage_proto != nil {
 		return
 	}
-	file_stage_proto_msgTypes[3].OneofWrappers = []any{}
 	file_stage_proto_msgTypes[4].OneofWrappers = []any{}
 	file_stage_proto_msgTypes[5].OneofWrappers = []any{}
-	file_stage_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_stage_proto_rawDesc), len(file_stage_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   12,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

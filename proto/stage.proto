@@ -13,8 +13,9 @@ service Stage {
 }
 
 enum Status {
-  failed = 0;
-  success = 1;
+  pending = 0;
+  failed = 1;
+  success = 2;
 }
 
 enum Types {
@@ -52,7 +53,7 @@ message CreateStageRequest {
 }
 
 message CreateStageResponse {
-  optional string error = 2;
+  int64 stage_id = 1;
 }
 
 message UpdateStageRequest {
@@ -73,20 +74,13 @@ message UpdateStageResponse {
   optional string date = 5;
   optional int64 order = 6;
   optional Types type = 7;
-  optional string error = 8;
 }
 
 message DeleteStageRequest {
   int64 stage_id = 1;
 }
 
-message DeleteStageResponse {
-  optional string error = 2;
-}
-
-message GetStageRequest {
-   int64 application_id = 1;
-}
+message DeleteStageResponse {}
 
 message GetStageByIdRequest {
  int64 stage_id = 1;
@@ -98,5 +92,5 @@ message GetStagesByApplicationIdRequest {
 }
 
 message GetStagesByApplicationIdResponse {
-  repeated StageEntity stages = 1;
+  repeated StageEntityForList stages = 1;
 }

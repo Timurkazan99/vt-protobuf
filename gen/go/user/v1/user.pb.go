@@ -91,8 +91,6 @@ func (x *RegisterRequest) GetTgName() string {
 
 type RegisterResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -125,20 +123,6 @@ func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
 func (*RegisterResponse) Descriptor() ([]byte, []int) {
 	return file_user_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *RegisterResponse) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RegisterResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
 }
 
 type LoginRequest struct {
@@ -285,7 +269,6 @@ type GetUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	Password      string                 `protobuf:"bytes,3,opt,name=password,proto3" json:"password,omitempty"`
 	UserName      string                 `protobuf:"bytes,4,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
 	TgName        string                 `protobuf:"bytes,5,opt,name=tg_name,json=tgName,proto3" json:"tg_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -332,13 +315,6 @@ func (x *GetUserResponse) GetUserId() int64 {
 func (x *GetUserResponse) GetEmail() string {
 	if x != nil {
 		return x.Email
-	}
-	return ""
-}
-
-func (x *GetUserResponse) GetPassword() string {
-	if x != nil {
-		return x.Password
 	}
 	return ""
 }
@@ -436,7 +412,6 @@ func (x *UpdateUserRequest) GetTgName() string {
 type UpdateUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -478,13 +453,6 @@ func (x *UpdateUserResponse) GetStatus() string {
 	return ""
 }
 
-func (x *UpdateUserResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
 var File_user_proto protoreflect.FileDescriptor
 
 const file_user_proto_rawDesc = "" +
@@ -495,22 +463,18 @@ const file_user_proto_rawDesc = "" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x1b\n" +
 	"\tuser_name\x18\x03 \x01(\tR\buserName\x12\x17\n" +
-	"\atg_name\x18\x04 \x01(\tR\x06tgName\"O\n" +
-	"\x10RegisterResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"@\n" +
+	"\atg_name\x18\x04 \x01(\tR\x06tgName\"\x12\n" +
+	"\x10RegisterResponse\"@\n" +
 	"\fLoginRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"%\n" +
 	"\rLoginResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\")\n" +
 	"\x0eGetUserRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x03R\x06userId\"\x92\x01\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"v\n" +
 	"\x0fGetUserResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1a\n" +
-	"\bpassword\x18\x03 \x01(\tR\bpassword\x12\x1b\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
 	"\tuser_name\x18\x04 \x01(\tR\buserName\x12\x17\n" +
 	"\atg_name\x18\x05 \x01(\tR\x06tgName\"\xd9\x01\n" +
 	"\x11UpdateUserRequest\x12\x17\n" +
@@ -524,11 +488,9 @@ const file_user_proto_rawDesc = "" +
 	"\n" +
 	"_user_nameB\n" +
 	"\n" +
-	"\b_tg_name\"Q\n" +
+	"\b_tg_name\",\n" +
 	"\x12UpdateUserResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error2\xa4\x02\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status2\xa4\x02\n" +
 	"\x04User\x12G\n" +
 	"\bRegister\x12\x1c.userService.RegisterRequest\x1a\x1d.userService.RegisterResponse\x12>\n" +
 	"\x05Login\x12\x19.userService.LoginRequest\x1a\x1a.userService.LoginResponse\x12D\n" +
@@ -580,9 +542,7 @@ func file_user_proto_init() {
 	if File_user_proto != nil {
 		return
 	}
-	file_user_proto_msgTypes[1].OneofWrappers = []any{}
 	file_user_proto_msgTypes[6].OneofWrappers = []any{}
-	file_user_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

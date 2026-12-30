@@ -80,16 +80,16 @@ func (Status) EnumDescriptor() ([]byte, []int) {
 }
 
 type ApplicationType struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	ApplicationId   int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
-	Company         string                 `protobuf:"bytes,2,opt,name=company,proto3" json:"company,omitempty"`
-	Position        string                 `protobuf:"bytes,3,opt,name=position,proto3" json:"position,omitempty"`
-	ApplicationLink string                 `protobuf:"bytes,4,opt,name=Application_link,json=ApplicationLink,proto3" json:"Application_link,omitempty"`
-	MinSalary       int64                  `protobuf:"varint,5,opt,name=min_salary,json=minSalary,proto3" json:"min_salary,omitempty"`
-	MaxSalary       int64                  `protobuf:"varint,6,opt,name=max_salary,json=maxSalary,proto3" json:"max_salary,omitempty"`
-	Status          Status                 `protobuf:"varint,7,opt,name=status,proto3,enum=applicationService.Status" json:"status,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
+	Company       string                 `protobuf:"bytes,2,opt,name=company,proto3" json:"company,omitempty"`
+	Position      string                 `protobuf:"bytes,3,opt,name=position,proto3" json:"position,omitempty"`
+	VacancyLink   string                 `protobuf:"bytes,4,opt,name=vacancy_link,json=vacancyLink,proto3" json:"vacancy_link,omitempty"`
+	MinSalary     int64                  `protobuf:"varint,5,opt,name=min_salary,json=minSalary,proto3" json:"min_salary,omitempty"`
+	MaxSalary     int64                  `protobuf:"varint,6,opt,name=max_salary,json=maxSalary,proto3" json:"max_salary,omitempty"`
+	Status        Status                 `protobuf:"varint,7,opt,name=status,proto3,enum=applicationService.Status" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ApplicationType) Reset() {
@@ -143,9 +143,9 @@ func (x *ApplicationType) GetPosition() string {
 	return ""
 }
 
-func (x *ApplicationType) GetApplicationLink() string {
+func (x *ApplicationType) GetVacancyLink() string {
 	if x != nil {
-		return x.ApplicationLink
+		return x.VacancyLink
 	}
 	return ""
 }
@@ -249,8 +249,7 @@ func (x *CreateApplicationRequest) GetMaxSalary() int64 {
 
 type CreateApplicationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
+	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -285,18 +284,11 @@ func (*CreateApplicationResponse) Descriptor() ([]byte, []int) {
 	return file_application_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CreateApplicationResponse) GetStatus() string {
+func (x *CreateApplicationResponse) GetApplicationId() int64 {
 	if x != nil {
-		return x.Status
+		return x.ApplicationId
 	}
-	return ""
-}
-
-func (x *CreateApplicationResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
+	return 0
 }
 
 type MoveApplicationToNextStageRequest struct {
@@ -347,7 +339,6 @@ type MoveApplicationToNextStageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
 	NewStatus     *Status                `protobuf:"varint,2,opt,name=new_status,json=newStatus,proto3,enum=applicationService.Status,oneof" json:"new_status,omitempty"`
-	Error         *string                `protobuf:"bytes,3,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -394,13 +385,6 @@ func (x *MoveApplicationToNextStageResponse) GetNewStatus() Status {
 		return *x.NewStatus
 	}
 	return Status_applied
-}
-
-func (x *MoveApplicationToNextStageResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
 }
 
 type UpdateApplicationRequest struct {
@@ -495,7 +479,6 @@ type UpdateApplicationResponse struct {
 	VacancyLink   *string                `protobuf:"bytes,4,opt,name=vacancy_link,json=vacancyLink,proto3,oneof" json:"vacancy_link,omitempty"`
 	MinSalary     *int64                 `protobuf:"varint,5,opt,name=min_salary,json=minSalary,proto3,oneof" json:"min_salary,omitempty"`
 	MaxSalary     *int64                 `protobuf:"varint,6,opt,name=max_salary,json=maxSalary,proto3,oneof" json:"max_salary,omitempty"`
-	Error         *string                `protobuf:"bytes,7,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -572,13 +555,6 @@ func (x *UpdateApplicationResponse) GetMaxSalary() int64 {
 	return 0
 }
 
-func (x *UpdateApplicationResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
 type DeleteApplicationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
@@ -626,7 +602,6 @@ func (x *DeleteApplicationRequest) GetApplicationId() int64 {
 type DeleteApplicationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	Error         *string                `protobuf:"bytes,2,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -668,18 +643,11 @@ func (x *DeleteApplicationResponse) GetStatus() string {
 	return ""
 }
 
-func (x *DeleteApplicationResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
 type GetApplicationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offset        int64                  `protobuf:"varint,1,opt,name=offset,proto3" json:"offset,omitempty"`
 	Limit         int64                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	Status        Status                 `protobuf:"varint,3,opt,name=status,proto3,enum=applicationService.Status" json:"status,omitempty"`
+	Status        *Status                `protobuf:"varint,3,opt,name=status,proto3,enum=applicationService.Status,oneof" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -729,8 +697,8 @@ func (x *GetApplicationRequest) GetLimit() int64 {
 }
 
 func (x *GetApplicationRequest) GetStatus() Status {
-	if x != nil {
-		return x.Status
+	if x != nil && x.Status != nil {
+		return *x.Status
 	}
 	return Status_applied
 }
@@ -871,7 +839,6 @@ type RejectApplicationResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ApplicationId int64                  `protobuf:"varint,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
 	NewStatus     *Status                `protobuf:"varint,2,opt,name=new_status,json=newStatus,proto3,enum=applicationService.Status,oneof" json:"new_status,omitempty"`
-	Error         *string                `protobuf:"bytes,3,opt,name=error,proto3,oneof" json:"error,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -920,23 +887,16 @@ func (x *RejectApplicationResponse) GetNewStatus() Status {
 	return Status_applied
 }
 
-func (x *RejectApplicationResponse) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
 var File_application_proto protoreflect.FileDescriptor
 
 const file_application_proto_rawDesc = "" +
 	"\n" +
-	"\x11application.proto\x12\x12applicationService\"\x8b\x02\n" +
+	"\x11application.proto\x12\x12applicationService\"\x83\x02\n" +
 	"\x0fApplicationType\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\x12\x18\n" +
 	"\acompany\x18\x02 \x01(\tR\acompany\x12\x1a\n" +
-	"\bposition\x18\x03 \x01(\tR\bposition\x12)\n" +
-	"\x10Application_link\x18\x04 \x01(\tR\x0fApplicationLink\x12\x1d\n" +
+	"\bposition\x18\x03 \x01(\tR\bposition\x12!\n" +
+	"\fvacancy_link\x18\x04 \x01(\tR\vvacancyLink\x12\x1d\n" +
 	"\n" +
 	"min_salary\x18\x05 \x01(\x03R\tminSalary\x12\x1d\n" +
 	"\n" +
@@ -949,20 +909,16 @@ const file_application_proto_rawDesc = "" +
 	"\n" +
 	"min_salary\x18\x04 \x01(\x03R\tminSalary\x12\x1d\n" +
 	"\n" +
-	"max_salary\x18\x05 \x01(\x03R\tmaxSalary\"X\n" +
-	"\x19CreateApplicationResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"J\n" +
+	"max_salary\x18\x05 \x01(\x03R\tmaxSalary\"B\n" +
+	"\x19CreateApplicationResponse\x12%\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"J\n" +
 	"!MoveApplicationToNextStageRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\xbf\x01\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\x9a\x01\n" +
 	"\"MoveApplicationToNextStageResponse\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\x12>\n" +
 	"\n" +
-	"new_status\x18\x02 \x01(\x0e2\x1a.applicationService.StatusH\x00R\tnewStatus\x88\x01\x01\x12\x19\n" +
-	"\x05error\x18\x03 \x01(\tH\x01R\x05error\x88\x01\x01B\r\n" +
-	"\v_new_statusB\b\n" +
-	"\x06_error\"\xb9\x02\n" +
+	"new_status\x18\x02 \x01(\x0e2\x1a.applicationService.StatusH\x00R\tnewStatus\x88\x01\x01B\r\n" +
+	"\v_new_status\"\xb9\x02\n" +
 	"\x18UpdateApplicationRequest\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\x12\x1d\n" +
 	"\acompany\x18\x02 \x01(\tH\x00R\acompany\x88\x01\x01\x12\x1f\n" +
@@ -977,7 +933,7 @@ const file_application_proto_rawDesc = "" +
 	"\t_positionB\x0f\n" +
 	"\r_vacancy_linkB\r\n" +
 	"\v_min_salaryB\r\n" +
-	"\v_max_salary\"\xdf\x02\n" +
+	"\v_max_salary\"\xba\x02\n" +
 	"\x19UpdateApplicationResponse\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\x12\x1d\n" +
 	"\acompany\x18\x02 \x01(\tH\x00R\acompany\x88\x01\x01\x12\x1f\n" +
@@ -986,38 +942,33 @@ const file_application_proto_rawDesc = "" +
 	"\n" +
 	"min_salary\x18\x05 \x01(\x03H\x03R\tminSalary\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"max_salary\x18\x06 \x01(\x03H\x04R\tmaxSalary\x88\x01\x01\x12\x19\n" +
-	"\x05error\x18\a \x01(\tH\x05R\x05error\x88\x01\x01B\n" +
+	"max_salary\x18\x06 \x01(\x03H\x04R\tmaxSalary\x88\x01\x01B\n" +
 	"\n" +
 	"\b_companyB\v\n" +
 	"\t_positionB\x0f\n" +
 	"\r_vacancy_linkB\r\n" +
 	"\v_min_salaryB\r\n" +
-	"\v_max_salaryB\b\n" +
-	"\x06_error\"A\n" +
+	"\v_max_salary\"A\n" +
 	"\x18DeleteApplicationRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"X\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"3\n" +
 	"\x19DeleteApplicationResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12\x19\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"y\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\"\x89\x01\n" +
 	"\x15GetApplicationRequest\x12\x16\n" +
 	"\x06offset\x18\x01 \x01(\x03R\x06offset\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x03R\x05limit\x122\n" +
-	"\x06status\x18\x03 \x01(\x0e2\x1a.applicationService.StatusR\x06status\"a\n" +
+	"\x05limit\x18\x02 \x01(\x03R\x05limit\x127\n" +
+	"\x06status\x18\x03 \x01(\x0e2\x1a.applicationService.StatusH\x00R\x06status\x88\x01\x01B\t\n" +
+	"\a_status\"a\n" +
 	"\x16GetApplicationResponse\x12G\n" +
 	"\fapplications\x18\x01 \x03(\v2#.applicationService.ApplicationTypeR\fapplications\"B\n" +
 	"\x19GetApplicationByIdRequest\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"A\n" +
 	"\x18RejectApplicationRequest\x12%\n" +
-	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\xb6\x01\n" +
+	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\"\x91\x01\n" +
 	"\x19RejectApplicationResponse\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\x03R\rapplicationId\x12>\n" +
 	"\n" +
-	"new_status\x18\x02 \x01(\x0e2\x1a.applicationService.StatusH\x00R\tnewStatus\x88\x01\x01\x12\x19\n" +
-	"\x05error\x18\x03 \x01(\tH\x01R\x05error\x88\x01\x01B\r\n" +
-	"\v_new_statusB\b\n" +
-	"\x06_error*W\n" +
+	"new_status\x18\x02 \x01(\x0e2\x1a.applicationService.StatusH\x00R\tnewStatus\x88\x01\x01B\r\n" +
+	"\v_new_status*W\n" +
 	"\x06Status\x12\v\n" +
 	"\aapplied\x10\x00\x12\r\n" +
 	"\tscreening\x10\x01\x12\r\n" +
@@ -1097,11 +1048,10 @@ func file_application_proto_init() {
 	if File_application_proto != nil {
 		return
 	}
-	file_application_proto_msgTypes[2].OneofWrappers = []any{}
 	file_application_proto_msgTypes[4].OneofWrappers = []any{}
 	file_application_proto_msgTypes[5].OneofWrappers = []any{}
 	file_application_proto_msgTypes[6].OneofWrappers = []any{}
-	file_application_proto_msgTypes[8].OneofWrappers = []any{}
+	file_application_proto_msgTypes[9].OneofWrappers = []any{}
 	file_application_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

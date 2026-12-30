@@ -27,7 +27,7 @@ message ApplicationType {
   int64 application_id = 1;
   string company = 2;
   string position = 3;
-  string Application_link = 4;
+  string vacancy_link = 4;
   int64 min_salary = 5;
   int64 max_salary = 6;
   Status status = 7;
@@ -42,8 +42,7 @@ message CreateApplicationRequest {
 }
 
 message CreateApplicationResponse {
-  string status = 1;
-  optional string error = 2;
+  int64 application_id = 1;
 }
 
 message MoveApplicationToNextStageRequest {
@@ -53,7 +52,6 @@ message MoveApplicationToNextStageRequest {
 message MoveApplicationToNextStageResponse {
   int64 application_id = 1;
   optional Status new_status = 2;
-  optional string error = 3;
 }
 
 message UpdateApplicationRequest {
@@ -72,22 +70,18 @@ message UpdateApplicationResponse {
   optional string vacancy_link = 4;
   optional int64 min_salary = 5;
   optional int64 max_salary = 6;
-  optional string error = 7;
 }
 
 message DeleteApplicationRequest {
   int64 application_id = 1;
 }
 
-message DeleteApplicationResponse {
-  string status = 1;
-  optional string error = 2;
-}
+message DeleteApplicationResponse {}
 
 message GetApplicationRequest {
   int64 offset = 1;
   int64 limit = 2;
-  Status status = 3;
+  optional Status status = 3;
 }
 
 message GetApplicationResponse {
@@ -105,5 +99,4 @@ message RejectApplicationRequest {
 message RejectApplicationResponse {
   int64 application_id = 1;
   optional Status new_status = 2;
-  optional string error = 3;
 }

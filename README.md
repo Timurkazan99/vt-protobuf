@@ -24,12 +24,7 @@ import (
 
 ## Генерация
 
-Установите компилятор Protocol Buffers на macOS через Homebrew:
-
-```sh
-brew install protobuf
-protoc --version
-```
+Установите компилятор Protocol Buffers.
 
 Локально установленный компилятор в `bin` можно вызвать командой `./bin/protoc`; цель `make -f MakeFile generate` автоматически добавляет `bin` в `PATH`. Каталоги `bin` и `include` не входят в репозиторий.
 

@@ -18,10 +18,7 @@ message RegisterRequest {
   string tg_name = 4;
 }
 
-message RegisterResponse {
-  string status = 1;
-  optional string error = 2;
-}
+message RegisterResponse {}
 
 message LoginRequest {
   string email = 1;
@@ -39,7 +36,6 @@ message GetUserRequest {
 message GetUserResponse {
   int64 user_id = 1;
   string email = 2;
-  string password = 3;
   string user_name = 4;
   string tg_name = 5;
 }
@@ -52,8 +48,5 @@ message UpdateUserRequest {
   optional string tg_name = 5;
 }
 
-message UpdateUserResponse {
-  string status = 1;
-  optional string error = 2;
-}
+message UpdateUserResponse {}
 
