@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package gateway.v1;
+
+option go_package = "github.com/Timurkazan99/vt-protobuf/gen/go/gateway/v1;gatewayv1";
+
+import "google/api/annotations.proto";
+import "application.proto";
+import "stage.proto";
+import "stats.proto";
+import "user.proto";
+
+// Gateway объединяет контракты сервисов для HTTP/JSON и gRPC.
+// Реализация должна делегировать вызовы соответствующим сервисам.
+service Gateway {
+  rpc Register(userService.RegisterRequest) returns (userService.RegisterResponse) {
+    option (google.api.http) = { post: "/v1/users:register" body: "*" };
+  }
+  rpc Login(userService.LoginRequest) returns (userService.LoginResponse) {
+    option (google.api.http) = { post: "/v1/users:login" body: "*" };
+  }
+  rpc GetUser(userService.GetUserRequest) returns (userService.GetUserResponse) {
+    option (google.api.http) = { get: "/v1/users/{user_id}" };
+  }
+  rpc UpdateUser(userService.UpdateUserRequest) returns (userService.UpdateUserResponse) {
+    option (google.api.http) = { patch: "/v1/users/{user_id}" body: "*" };
+  }
+  rpc CreateApplication(applicationService.CreateApplicationRequest) returns (applicationService.CreateApplicationResponse) {
+    option (google.api.http) = { post: "/v1/applications" body: "*" };
+  }
+  rpc UpdateApplication(applicationService.UpdateApplicationRequest) returns (applicationService.UpdateApplicationResponse) {
+    option (google.api.http) = { patch: "/v1/applications/{application_id}" body: "*" };
+  }
+  rpc DeleteApplication(applicationService.DeleteApplicationRequest) returns (applicationService.DeleteApplicationResponse) {
+    option (google.api.http) = { delete: "/v1/applications/{application_id}" };
+  }
+  rpc GetApplication(applicationService.GetApplicationRequest) returns (applicationService.GetApplicationResponse) {
+    option (google.api.http) = { get: "/v1/applications" };
+  }
+  rpc GetApplicationById(applicationService.GetApplicationByIdRequest) returns (applicationService.ApplicationType) {
+    option (google.api.http) = { get: "/v1/applications/{application_id}" };
+  }
+  rpc MoveApplicationToNextStage(applicationService.MoveApplicationToNextStageRequest) returns (applicationService.MoveApplicationToNextStageResponse) {
+    option (google.api.http) = { post: "/v1/applications/{application_id}:moveToNextStage" body: "*" };
+  }
+  rpc RejectApplication(applicationService.RejectApplicationRequest) returns (applicationService.RejectApplicationResponse) {
+    option (google.api.http) = { post: "/v1/applications/{application_id}:reject" body: "*" };
+  }
+  rpc CreateStage(stageService.CreateStageRequest) returns (stageService.CreateStageResponse) {
+    option (google.api.http) = { post: "/v1/stages" body: "*" };
+  }
+  rpc UpdateStage(stageService.UpdateStageRequest) returns (stageService.UpdateStageResponse) {
+    option (google.api.http) = { patch: "/v1/stages/{stage_id}" body: "*" };
+  }
+  rpc DeleteStage(stageService.DeleteStageRequest) returns (stageService.DeleteStageResponse) {
+    option (google.api.http) = { delete: "/v1/stages/{stage_id}" };
+  }
+  rpc GetStageById(stageService.GetStageByIdRequest) returns (stageService.StageEntity) {
+    option (google.api.http) = { get: "/v1/stages/{stage_id}" };
+  }
+  rpc GetStagesByApplicationId(stageService.GetStagesByApplicationIdRequest) returns (stageService.GetStagesByApplicationIdResponse) {
+    option (google.api.http) = { get: "/v1/applications/{application_id}/stages" };
+  }
+  rpc Analytics(statsService.AnalyticsRequest) returns (statsService.AnalyticsResponse) {
+    option (google.api.http) = { get: "/v1/users/analytics" };
+  }
+  rpc Funnel(statsService.FunnelRequest) returns (statsService.FunnelResponse) {
+    option (google.api.http) = { get: "/v1/users/funnel" };
+  }
+}

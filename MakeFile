@@ -1,0 +1,20 @@
+LOCAL_BIN:=$(CURDIR)/bin
+
+install-deps:
+	GOBIN=$(LOCAL_BIN) go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6
+	GOBIN=$(LOCAL_BIN) go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
+	GOBIN=$(LOCAL_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.26.3
+	GOBIN=$(LOCAL_BIN) go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2
+
+get-deps:
+	GOBIN=$(LOCAL_BIN) go get -tool google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6
+	GOBIN=$(LOCAL_BIN) go get -tool google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
+	GOBIN=$(LOCAL_BIN) go get -tool github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway
+	GOBIN=$(LOCAL_BIN) go get -tool github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2
+
+generate:
+	PATH="$(LOCAL_BIN):$$PATH" protoc -I proto \
+      --go_out=. --go_opt=module=github.com/Timurkazan99/vt-protobuf \
+      --go-grpc_out=. --go-grpc_opt=module=github.com/Timurkazan99/vt-protobuf \
+      --grpc-gateway_out=. --grpc-gateway_opt=module=github.com/Timurkazan99/vt-protobuf \
+      proto/*.proto
