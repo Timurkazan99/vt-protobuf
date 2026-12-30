@@ -36,7 +36,7 @@ message ApplicationType {
 message CreateApplicationRequest {
   string company = 1;
   string position = 2;
-  string Application_link = 3;
+  string vacancy_link = 3;
   int64 min_salary = 4;
   int64 max_salary = 5;
 }

@@ -10,6 +10,8 @@ service Stage {
   rpc DeleteStage (DeleteStageRequest) returns (DeleteStageResponse);
   rpc GetStageById (GetStageByIdRequest) returns (StageEntity);
   rpc GetStagesByApplicationId (GetStagesByApplicationIdRequest) returns (GetStagesByApplicationIdResponse);
+  rpc ToFailStage (ToFailStageRequest) returns (ToFailStageResponse);
+  rpc ToSuccessStage (ToSuccessStageRequest) returns (ToSuccessStageResponse);
 }
 
 enum Status {
@@ -19,10 +21,11 @@ enum Status {
 }
 
 enum Types {
-  screening = 0;
-  technical = 1;
-  final = 2;
-  offer = 3;
+  unspecified = 0;
+  screening = 1;
+  technical = 2;
+  final = 3;
+  offer = 4;
 }
 
 message StageEntity {
@@ -38,9 +41,10 @@ message StageEntity {
 }
 
 message StageEntityForList {
-  string name = 4;
-  string date = 5;
-  int64 order = 8;
+  int64 stage_id = 1;
+  string name = 2;
+  string date = 3;
+  int64 order = 4;
 }
 
 message CreateStageRequest {
@@ -64,6 +68,7 @@ message UpdateStageRequest {
   optional string date = 5;
   optional int64 order = 6;
   optional Types type = 7;
+  optional string comment = 8;
 }
 
 message UpdateStageResponse {
@@ -74,6 +79,7 @@ message UpdateStageResponse {
   optional string date = 5;
   optional int64 order = 6;
   optional Types type = 7;
+  optional string comment = 8;
 }
 
 message DeleteStageRequest {
@@ -93,4 +99,20 @@ message GetStagesByApplicationIdRequest {
 
 message GetStagesByApplicationIdResponse {
   repeated StageEntityForList stages = 1;
+}
+
+message ToFailStageRequest {
+  int64 stage_id = 1;
+}
+
+message ToFailStageResponse {
+
+}
+
+message ToSuccessStageRequest {
+  int64 stage_id = 1;
+}
+
+message ToSuccessStageResponse {
+
 }
