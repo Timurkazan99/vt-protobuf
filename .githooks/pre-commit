@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# Only run when the commit touches contracts or generated code.
+if git diff --cached --quiet -- proto gen/go; then
+    exit 0
+fi
+
+# Generation must use exactly the contracts in the index and must not overwrite
+# unstaged generated files. Untracked files also affect protoc's input/output.
+if ! git diff --quiet -- proto gen/go || [ -n "$(git ls-files --others --exclude-standard -- proto gen/go)" ]; then
+    printf '%s\n' 'Commit stopped: stage or remove unstaged and untracked files in proto/ and gen/go/ before generating.' >&2
+    exit 1
+fi
+
+if ! make -f MakeFile generate; then
+    printf '%s\n' 'Commit stopped: code generation failed. Install protoc and the Go plugins, then retry.' >&2
+    exit 1
+fi
+
+if ! git diff --quiet -- gen/go || [ -n "$(git ls-files --others --exclude-standard -- gen/go)" ]; then
+    printf '%s\n' 'Commit stopped: generated files changed. Review them, stage them with git add gen/go, and retry.' >&2
+    exit 1
+fi

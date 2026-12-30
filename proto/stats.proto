@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package statsService;
+
+option go_package = "github.com/Timurkazan99/vt-protobuf/gen/go/stats/v1;statsv1";
+
+service Stats {
+  rpc Analytics (AnalyticsRequest) returns (AnalyticsResponse);
+  rpc Funnel (FunnelRequest) returns (FunnelResponse);
+}
+
+message AnalyticsRequest {
+  int64 user_id = 1;
+}
+
+message AnalyticsResponse {
+  int64 applied = 1;
+  int64 screening = 2;
+  int64 technical = 3;
+  int64 final = 4;
+  int64 offer = 5;
+  int64 rejected = 6;
+}
+
+message FunnelRequest {
+  int64 user_id = 1;
+}
+
+message FunnelResponse {
+  double applied = 1;
+  double screening = 2;
+  double technical = 3;
+  double final = 4;
+  double offer = 5;
+  double rejected = 6;
+}

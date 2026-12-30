@@ -1,0 +1,102 @@
+syntax = "proto3";
+
+package applicationService;
+
+option go_package = "github.com/Timurkazan99/vt-protobuf/gen/go/application/v1;applicationv1";
+
+service Application {
+  rpc CreateApplication (CreateApplicationRequest) returns (CreateApplicationResponse);
+  rpc UpdateApplication (UpdateApplicationRequest) returns (UpdateApplicationResponse);
+  rpc DeleteApplication (DeleteApplicationRequest) returns (DeleteApplicationResponse);
+  rpc GetApplication (GetApplicationRequest) returns (GetApplicationResponse);
+  rpc GetApplicationById (GetApplicationByIdRequest) returns (ApplicationType);
+  rpc MoveApplicationToNextStage (MoveApplicationToNextStageRequest) returns (MoveApplicationToNextStageResponse);
+  rpc RejectApplication (RejectApplicationRequest) returns (RejectApplicationResponse);
+}
+
+enum Status {
+    applied = 0;
+    screening = 1;
+    technical = 2;
+    final = 3;
+    offer = 4;
+    rejected = 5;
+}
+
+message ApplicationType {
+  int64 application_id = 1;
+  string company = 2;
+  string position = 3;
+  string vacancy_link = 4;
+  int64 min_salary = 5;
+  int64 max_salary = 6;
+  Status status = 7;
+}
+
+message CreateApplicationRequest {
+  string company = 1;
+  string position = 2;
+  string vacancy_link = 3;
+  int64 min_salary = 4;
+  int64 max_salary = 5;
+}
+
+message CreateApplicationResponse {
+  int64 application_id = 1;
+}
+
+message MoveApplicationToNextStageRequest {
+  int64 application_id = 1;
+}
+
+message MoveApplicationToNextStageResponse {
+  int64 application_id = 1;
+  optional Status new_status = 2;
+}
+
+message UpdateApplicationRequest {
+  int64 application_id = 1;
+  optional string company = 2;
+  optional string position = 3;
+  optional string vacancy_link = 4;
+  optional int64 min_salary = 5;
+  optional int64 max_salary = 6;
+}
+
+message UpdateApplicationResponse {
+  int64 application_id = 1;
+  optional string company = 2;
+  optional string position = 3;
+  optional string vacancy_link = 4;
+  optional int64 min_salary = 5;
+  optional int64 max_salary = 6;
+}
+
+message DeleteApplicationRequest {
+  int64 application_id = 1;
+}
+
+message DeleteApplicationResponse {}
+
+message GetApplicationRequest {
+  int64 offset = 1;
+  int64 limit = 2;
+  optional Status status = 3;
+}
+
+message GetApplicationResponse {
+  repeated ApplicationType applications = 1;
+}
+
+message GetApplicationByIdRequest {
+  int64 application_id = 1;
+}
+
+message RejectApplicationRequest {
+  int64 application_id = 1;
+}
+
+message RejectApplicationResponse {
+  int64 application_id = 1;
+  optional Status new_status = 2;
+}

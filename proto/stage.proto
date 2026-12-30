@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+package stageService;
+
+option go_package = "github.com/Timurkazan99/vt-protobuf/gen/go/stage/v1;stagev1";
+
+service Stage {
+  rpc CreateStage (CreateStageRequest) returns (CreateStageResponse);
+  rpc UpdateStage (UpdateStageRequest) returns (UpdateStageResponse);
+  rpc DeleteStage (DeleteStageRequest) returns (DeleteStageResponse);
+  rpc GetStageById (GetStageByIdRequest) returns (StageEntity);
+  rpc GetStagesByApplicationId (GetStagesByApplicationIdRequest) returns (GetStagesByApplicationIdResponse);
+  rpc ToFailStage (ToFailStageRequest) returns (ToFailStageResponse);
+  rpc ToSuccessStage (ToSuccessStageRequest) returns (ToSuccessStageResponse);
+}
+
+enum Status {
+  pending = 0;
+  failed = 1;
+  success = 2;
+}
+
+enum Types {
+  unspecified = 0;
+  screening = 1;
+  technical = 2;
+  final = 3;
+  offer = 4;
+}
+
+message StageEntity {
+  int64 stage_id = 1;
+  int64 application_id = 2;
+  bool is_need_move_application = 3;
+  string name = 4;
+  string date = 5;
+  string comment = 6;
+  Status status = 7;
+  int64 order = 8;
+  Types type = 9;
+}
+
+message StageEntityForList {
+  int64 stage_id = 1;
+  string name = 2;
+  string date = 3;
+  int64 order = 4;
+}
+
+message CreateStageRequest {
+  int64 application_id = 1;
+  bool is_need_move_application = 2;
+  string name = 3;
+  string date = 4;
+  int64 order = 5;
+  Types type = 6;
+}
+
+message CreateStageResponse {
+  int64 stage_id = 1;
+}
+
+message UpdateStageRequest {
+  int64 stage_id = 1;
+  optional int64 application_id = 2;
+  optional bool is_need_move_application = 3;
+  optional string name = 4;
+  optional string date = 5;
+  optional int64 order = 6;
+  optional Types type = 7;
+  optional string comment = 8;
+}
+
+message UpdateStageResponse {
+  int64 stage_id = 1;
+  optional int64 application_id = 2;
+  optional bool is_need_move_application = 3;
+  optional string name = 4;
+  optional string date = 5;
+  optional int64 order = 6;
+  optional Types type = 7;
+  optional string comment = 8;
+}
+
+message DeleteStageRequest {
+  int64 stage_id = 1;
+}
+
+message DeleteStageResponse {}
+
+message GetStageByIdRequest {
+ int64 stage_id = 1;
+}
+
+
+message GetStagesByApplicationIdRequest {
+  int64 application_id = 1;
+}
+
+message GetStagesByApplicationIdResponse {
+  repeated StageEntityForList stages = 1;
+}
+
+message ToFailStageRequest {
+  int64 stage_id = 1;
+}
+
+message ToFailStageResponse {
+
+}
+
+message ToSuccessStageRequest {
+  int64 stage_id = 1;
+}
+
+message ToSuccessStageResponse {
+
+}
